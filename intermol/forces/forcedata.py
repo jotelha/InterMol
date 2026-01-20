@@ -109,6 +109,7 @@ AbstractOptParamsDefaults['angle'] = ['False']
 
 # defined by abstract_dihedral_type
 dihedrallist = ['improper_harmonic',
+                'improper_periodic',
                 'trig',
                 'fourier',
                 'proper_periodic',
@@ -368,6 +369,16 @@ master_unitlist['improper_harmonic_dihedral'] = ['angleD',
                                                  'energy * angleR **(-2)'
 ]
 lammps_paramlist['improper_harmonic_dihedral'] = ['k', 'xi']
+
+doclist['improper_periodic_dihedral'] = 'stub documentation\n'
+master_paramlist['improper_periodic_dihedral'] = ['phi', 'k', 'multiplicity']
+master_unitlist['improper_periodic_dihedral'] = ['angleD',
+                                               'energy',
+                                               'units.dimensionless'
+]
+lammps_paramlist['improper_periodic_dihedral'] = ['k', 'multiplicity', 'phi']
+gromacs_paramlist['improper_periodic_dihedral'] = ['phi', 'k', 'multiplicity']
+desmond_paramlist['improper_periodic_dihedral'] = ['phi', 'k', 'multiplicity']
 
 doclist['fourier_dihedral'] = 'stub documentation\n'
 master_paramlist['fourier_dihedral'] = ['c1', 'c2', 'c3', 'c4', 'c5']

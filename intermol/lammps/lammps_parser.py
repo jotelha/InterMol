@@ -154,6 +154,7 @@ class LammpsParser(object):
     lammps_impropers = {
         'harmonic': ImproperHarmonicDihedral,
         'cvff': TrigDihedral,
+        'periodic': ImproperPeriodicDihedral,
         }
     lookup_lammps_impropers = dict((v, k) for k, v in lammps_impropers.items())
     lammps_improper_types = dict(
@@ -169,6 +170,8 @@ class LammpsParser(object):
                 converted_dihedral = TrigDihedral
             elif dihedral == ImproperHarmonicDihedral:
                 convertfunc = convert_nothing
+            elif dihedral == ImproperPeriodicDihedral:
+                convertfunc = convert_nothing
             elif dihedral == RbDihedral:
                 convertfunc = convert_dihedral_from_RB_to_trig
                 converted_dihedral = TrigDihedral
@@ -182,6 +185,8 @@ class LammpsParser(object):
             canonical_force_scale = self.SCALE_INTO
             if converted_dihedral == ImproperHarmonicDihedralType:
                 params['k'] *= canonical_force_scale
+            # elif converted_dihedral == ImproperPeriodicDihedralType:
+                # params['k'] *= canonical_force_scale
 
             return converted_dihedral, params
 
@@ -209,6 +214,10 @@ class LammpsParser(object):
             elif dihedral_class == ImproperHarmonicDihedral:
                 params['k'] *= canonical_force_scale
                 typename = 'harmonic'
+                paramlist = [params]
+            elif dihedral_class == ImproperPeriodicDihedral:
+                # params['k'] *= canonical_force_scale
+                typename = 'periodic'
                 paramlist = [params]
             else:
                 raise UnsupportedFunctional(dihedral, ENGINE)
@@ -919,6 +928,8 @@ class LammpsParser(object):
                                 line += "%10d" % (p.value_in_unit(u[i]))
                             else:
                                 line += "%18.8e" % (p.value_in_unit(u[i]))
+                        elif style == 'periodic' and p.unit == units.dimensionless:
+                            line += "%10d" % (p.value_in_unit(u[i]))
                         else:
                             line += "%18.8e" % (p.value_in_unit(u[i]))
                     line += '\n'
@@ -950,7 +961,7 @@ class LammpsParser(object):
     def write_dihedrals(self, mol_type, offset):
         """Separate dihedrals from impropers. """
         dihedral_forces = {force for force in mol_type.dihedral_forces
-                           if force.__class__ != ImproperHarmonicDihedral}
+                           if force.__class__ != ImproperHarmonicDihedral and force.__class__ != ImproperPeriodicDihedral}
         dihedrals = sorted(dihedral_forces, key=lambda x: (x.atom1, x.atom2, x.atom3, x.atom4))
         return self.write_forces(dihedrals, offset, "Dihedral",
                                  self.lookup_lammps_dihedrals,
@@ -960,7 +971,7 @@ class LammpsParser(object):
     def write_impropers(self, mol_type, offset):
         """Separate dihedrals from impropers. """
         improper_forces = {force for force in mol_type.dihedral_forces
-                           if force.__class__ == ImproperHarmonicDihedral}
+                           if force.__class__ == ImproperHarmonicDihedral or force.__class__ == ImproperPeriodicDihedral}
         impropers = sorted(improper_forces, key=lambda x: (x.atom1, x.atom2, x.atom3, x.atom4))
         return self.write_forces(impropers, offset, "Improper",
                                  self.lookup_lammps_impropers,

@@ -178,7 +178,7 @@ class GromacsParser(object):
         '1': ProperPeriodicDihedral,
         '2': ImproperHarmonicDihedral,
         '3': RbDihedral,
-        '4': ProperPeriodicDihedral,
+        '4': ImproperPeriodicDihedral,
         '5': FourierDihedral,
         '9': ProperPeriodicDihedral,
         '10': RestrictedBendingDihedral,
@@ -191,6 +191,7 @@ class GromacsParser(object):
         TrigDihedral: 'Trig',
         ImproperHarmonicDihedral: '2',
         RbDihedral: '3',
+        ImproperPeriodicDihedral: '4',
         FourierDihedral: '5',
         RestrictedBendingDihedral: '10',
         BendingTorsionDihedral: '11'
@@ -251,6 +252,7 @@ class GromacsParser(object):
                 convertfunc = convert_dihedral_from_fourier_to_trig
                 converted_dihedral = TrigDihedral
             elif dihedral in (ImproperHarmonicDihedralType, ImproperHarmonicDihedral,
+                              ImproperPeriodicDihedralType, ImproperPeriodicDihedral,
                               TrigDihedralType, TrigDihedral,
                               BendingTorsionDihedralType, BendingTorsionDihedral,
                               RestrictedBendingDihedralType, RestrictedBendingDihedral

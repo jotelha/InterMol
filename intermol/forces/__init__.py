@@ -56,6 +56,7 @@ from intermol.forces.restricted_bending_angle_type import RestrictedBendingAngle
 #dihedrals
 from intermol.forces.fourier_dihedral_type import FourierDihedralType, FourierDihedral
 from intermol.forces.improper_harmonic_dihedral_type import ImproperHarmonicDihedralType, ImproperHarmonicDihedral
+from intermol.forces.improper_periodic_dihedral_type import ImproperPeriodicDihedralType, ImproperPeriodicDihedral
 from intermol.forces.proper_periodic_dihedral_type import ProperPeriodicDihedralType, ProperPeriodicDihedral
 from intermol.forces.rb_dihedral_type import RbDihedralType, RbDihedral
 from intermol.forces.trig_dihedral_type import TrigDihedralType, TrigDihedral
@@ -78,6 +79,7 @@ from intermol.forces.convert_dihedrals import convert_dihedral_from_RB_to_trig
 from intermol.forces.convert_dihedrals import convert_dihedral_from_trig_to_proper
 from intermol.forces.convert_dihedrals import convert_dihedral_from_trig_to_RB
 from intermol.forces.convert_dihedrals import convert_dihedral_from_proper_to_trig
+from intermol.forces.convert_dihedrals import convert_dihedral_from_improper_to_trig
 from intermol.forces.convert_dihedrals import convert_dihedral_from_fourier_to_trig
 from intermol.forces.convert_dihedrals import convert_dihedral_from_trig_to_fourier
 

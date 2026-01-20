@@ -13,6 +13,28 @@ def convert_nothing(x):
     return x
 
 
+def convert_dihedral_from_improper_to_trig(p):
+
+    k = p['k']
+    multiplicity = p['multiplicity']
+    zu = 0*k.unit
+    fcs = {
+        'phi': p['phi'],
+        'fc0': k,
+        'fc1': zu,
+        'fc2': zu,
+        'fc3': zu,
+        'fc4': zu,
+        'fc5': zu,
+        'fc6': zu
+        }
+
+    k # which force constant is nonzero because of the multiplicity?
+    fk = "fc%d" % (multiplicity._value)
+    fcs[fk] = k
+    return fcs
+
+
 def convert_dihedral_from_proper_to_trig(p):
 
     k = p['k']
